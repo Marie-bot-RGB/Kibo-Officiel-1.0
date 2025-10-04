@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️༺ Bataillon de Kibo ༻</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #2d4a3e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* CONFIGURATION - Section 1: Image de fond principale */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                        url('https://media.discordapp.net/attachments/1401894584816107530/1401983099176489152/image.png?ex=68924202&is=6890f082&hm=a5856e476467591ec1f3f0746322a123efd752e8934fbe28fa0ca37c6461ae85&=&format=webp&quality=lossless');
+            /* ↑ CHANGEZ L'URL CI-DESSUS POUR MODIFIER L'IMAGE DE FOND PRINCIPALE ↑ */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* CONFIGURATION - Section 2: Image de fond secondaire */
+        .secondary-bg {
+            background: linear-gradient(#408b91, #03494e);
+            /* ↑ CHANGEZ L'URL CI-DESSUS POUR MODIFIER L'IMAGE DE FOND SECONDAIRE ↑ */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* CONFIGURATION - Section 3: Bannière personnalisée */
+        .custom-banner {
+            padding: 1.5rem 2.5rem;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px #6afdddcc;
+            border: 3px solid #FFD700;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #6114dc, #9266da);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #8b223c, #db5e71);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid #FFD700;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #DC143C, #FFD700);
+            border-radius: 2px;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3.5rem;
+            gap: 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(45deg, #2F4F4F, #696969);
+            border: none;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(45deg, #DC143C, #8B0000);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(47, 79, 79, 0.8), rgba(105, 105, 105, 0.6));
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: #FFD700;
+        }
+
+        .info-card h3 {
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .info-card p {
+            line-height: 1.6;
+            color: #E0E0E0;
+        }
+
+        .grades-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(47, 79, 79, 0.7));
+            padding: 4rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+            border: 3px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .grade-item {
+            background: linear-gradient(45deg, rgba(47, 79, 79, 0.8), rgba(105, 105, 105, 0.6));
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            border-left: 6px solid #FFD700;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .grade-item:hover {
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-left-color: #DC143C;
+        }
+
+        .grade-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grade-description {
+            color: #E0E0E0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #2F4F4F, #000000);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 3px solid #FFD700;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .social-links a {
+            font-size: 2.5rem;
+            color: #FFD700;
+            transition: all 0.4s ease;
+            padding: 1rem;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .social-links a:hover {
+            transform: scale(1.3) rotate(10deg);
+            color: #DC143C;
+            background: rgba(220, 20, 60, 0.2);
+        }
+
+        .join-section {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.2), rgba(139, 0, 0, 0.3));
+            padding: 4rem;
+            border-radius: 25px;
+            text-align: center;
+            margin: 4rem 0;
+            border: 2px solid #FFD700;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .category-tabs { flex-direction: column; align-items: center; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">⚔️༺ Bataillon de Kibo ༻</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">🏠 Accueil</a></li>
+                <li><a href="#infos">📋 Informations</a></li>
+                <li><a href="#grades">🏅 Grades</a></li>
+                <li><a href="#rejoindre">🚀 Rejoindre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="custom-banner">
+                <h1>༺ Bataillon de Kibo ༻</h1>
+                <p>Plongez dans l'univers épique d'Untitled Attack on Titan sur Roblox !</p>
+            </div>
+            
+            <p>Rejoignez notre communauté de survivants déterminés dans l'univers impitoyable de Shingeki no Kyojin. Incarnez un soldat d'élite, maîtrisez l'équipement de manœuvre tridimensionnelle et participez à des batailles épiques contre les titans. Votre courage et votre stratégie détermineront le sort de l'humanité !</p>
+            
+            <div class="cta-buttons">
+                <a href="https://discord.gg/JE6UgKJ2pd" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-discord"></i> Rejoindre Discord
+                </a>
+                <a href="#Création" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i> En voir plus !
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section secondary-bg" id="infos">
+        <h2>📋 Informations Complètes</h2>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="switchTab('rp')">
+                <i class="fas fa-mask"></i> ROLEPLAY (RP)
+            </button>
+            <button class="tab-btn" onclick="switchTab('hors-rp')">
+                <i class="fas fa-users"></i> HORS ROLEPLAY
+            </button>
+        </div>
+
+        <div id="rp" class="tab-content active">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎮 À propos du jeu</h3>
+                    <p><strong>Untitled Attack on Titan</strong> est un jeu Roblox immersif qui vous plonge au cœur de l'univers de Shingeki no Kyojin. Incarnez un soldat d'élite et défendez l'humanité contre la menace titanesque dans des combats spectaculaires !</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>⚔️ Système de combat</h3>
+                    <p>Maîtrisez l'équipement de manœuvre tridimensionnelle (3DMG) et affrontez des titans de différentes classes. Chaque combat demande précision, stratégie et travail d'équipe pour survivre aux assauts des géants.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🏛️ Bataillon et ses trois escouades avec leurs fonctions</h3>
+                    <p>• <strong>Bataillon</strong> : Armée générale du Bataillon composée de soldats chargée d'assurer la protection du Commandant Général ainsi que de la population direct.<br>
+                    • <strong>Escouade d'Élite</strong> : Escouade chargée d'encadrer les zones dangereuses à risque élevée et de mener les attaques directes au front. Seul les soldats les plus talentueux pourront être acceptés.<br>
+                    • <strong>Escouade Médicale</strong> : Escouade chargée d'assurer les soins médicaux et auprès de tout les soldats. Elle assure également le ravitaillement de chaque soldat.<br>
+                    • <strong>Escouade Scientifique</strong> : Escouade chargée de gérer la gestion des enquêtes militaires, les expériences scientifiques et médicales sur les titans. Elle gère également tout les rapports militaires concernant les réponses à venir sur les enquêtes et se charge d'en informer directement le Commandant Général.<br>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🗺️ Modes de jeu</h3>
+                    <p><strong>Missions</strong> - Expéditions narratives<br>
+                    <strong>Raids</strong> - Assauts coordonnés<br>
+                    <strong>Boss</strong> - Titans légendaires<br>
+                    <strong>Waves</strong> - Défense de position<br>
+                    <strong>Multijoueur</strong> - PvP intense<br>
+                    <strong>Zone Libre</strong> - Exploration ouverte</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>📜 Règles RP strictes</h3>
+                    <p>• Respectez l'univers SNK authentique<br>
+                    • Aucun métagaming toléré<br>
+                    • Incarnez fidèlement votre personnage<br>
+                    • Respectez la hiérarchie militaire<br>
+                    • Cohérence narrative obligatoire</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎯 Événements RP épiques</h3>
+                    <p>Participez à des <strong>expéditions au-delà des murs</strong>, des entraînements spécialisés, des événements narratifs majeurs et des batailles décisives qui marqueront l'histoire de notre serveur !</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="hors-rp" class="tab-content">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>💬 Channels Discord</h3>
+                    <p>• 🎉 <strong>Salon Discussion</strong> - Conversations générales<br>
+                    • 💡 <strong>Idées & Suggestions</strong> - Votre créativité<br>
+                    • 📸 <strong>Screenshots</strong> - Partagez vos exploits<br>
+                    • 🔊 <strong>Salons vocaux</strong> - Communication directe<br>
+                    • 🗓️ <strong>Planning</strong> - Événements programmés</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎊 Événements communauté</h3>
+                    <p>Rejoignez nos <strong>soirées jeux</strong> régulières, concours créatifs, tournois PvP, et découvrez les activités spéciales organisées par notre équipe staff dynamique !</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🤝 Staff & Modération</h3>
+                    <p>Une équipe de modérateurs expérimentés et passionnés assure une ambiance conviviale et respectueuse 24h/24. Support technique et aide RP disponibles en permanence.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>📢 Annonces importantes</h3>
+                    <p>Restez informés des <strong>mises à jour</strong> du jeu, nouveaux événements RP, actualités du serveur, et annonces exclusives de la communauté.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🎁 Système de récompenses</h3>
+                    <p><strong>Niveaux Discord</strong> progressifs, rôles exclusifs, récompenses spéciales pour les membres les plus actifs et fidèles de la communauté.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>💡 Vos suggestions comptent</h3>
+                    <p>Votre avis est précieux ! Proposez vos idées innovantes pour améliorer le serveur, le roleplay, et façonnez l'avenir de notre communauté SNK.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="grades">
+        <h2>🏅 Hiérarchie Militaire & Chefs d'escouade</h2>
+        
+        <div class="grades-section">
+            <div class="grade-item">
+                <div class="grade-name">👑 Commandant</div>
+                <div class="grade-description">
+                    <strong>Nom:</strong> Hakasaki Yuzuriha alias Haka<br>
+                    <strong>Informations:</strong> Commandante Générale du Bataillon ainsi que des trois escouades.
+                </div>
+            </div>
+            
+            <div class="grade-item">
+                <div class="grade-name">⭐ Capitaine</div>
+                <div class="grade-description">
+                    <strong>Nom:</strong> Noé Vogel alias Empang<br>
+                    <strong>Informations:</strong> Capitaine et Chef d'escouade direct de l'escouade Scientifique.
+                </div>
+            </div>
+
+            <div class="grade-item">
+                <div class="grade-name">⭐ Capitaine</div>
+                <div class="grade-description">
+                    <strong>Nom:</strong> Yuku Souda alias Yuku<br>
+                    <strong>Informations:</strong> Capitaine et Chef d'escouade direct de l'escouade d'Élite.
+                </div>
+            </div>
+
+            <div class="grade-item">
+                <div class="grade-name">⭐ Capitaine</div>
+                <div class="grade-description">
+                    <strong>Nom:</strong> Orion Kido alias Ultimalior<br>
+                    <strong>Informations:</strong> Capitaine et Chef d'escouade direct de l'escouade Médicale.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="rejoindre">
+        <h2>🚀 Rejoindre nos Rangs</h2>
+        
+        <div class="join-section">
+            <h3 style="color: #FFD700; font-size: 2rem; margin-bottom: 2rem;">🎯 Prêt à défendre l'humanité ?</h3>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📋 Conditions requises</h3>
+                    <p>• <strong>Micro fonctionnel</strong> obligatoire<br>
+                    • Respecter les règles du serveur<br>
+                    • Motivation pour le roleplay SNK<br>
+                    • Âge minimum : <strong>14 ans</strong><br>
+                    • Disponibilité régulière</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>📝 Processus de recrutement</h3>
+                    <p><strong>1.</strong> Rejoindre le Discord<br>
+                    <strong>2.</strong> Lire attentivement les règles<br>
+                    <strong>3.</strong> Créer votre personnage RP<br>
+                    <strong>4.</strong> Passer la formation recrue<br>
+                    <strong>5.</strong> Débuter votre épopée !</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 3rem 0;">
+                <a href="https://discord.gg/JE6UgKJ2pd" class="btn btn-primary" target="_blank" style="font-size: 1.4rem; padding: 1.5rem 3rem; animation: pulse 2s infinite;">
+                    <i class="fab fa-discord"></i> Rejoindre l'Elite SNK !
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="Création">
+        <h2>🎨 Informations sur la Création</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>👨‍💻 Créateur du Site</h3>
+                <p>Site web créé avec passion par <strong>༺♛𝓚𝓲𝓻𝓪𝓻𝓲♠༻</strong> pour la communauté du Bataillon de Kibo.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🛠️ Technologies utilisées</h3>
+                <p>• HTML5 moderne<br>
+                • CSS3 avec animations<br>
+                • JavaScript interactif<br>
+                • Design responsive<br>
+                • Font Awesome pour les icônes</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://discord.gg/JE6UgKJ2pd" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://www.roblox.com/fr/games/6125809531/UPD-Untitled-Attack-on-Titan-The-Rumbling" target="_blank" title="Roblox"><i class="fas fa-gamepad"></i></a>
+        </div>
+        <p>&copy; 2024 SNK Roleplay Discord - Untitled Attack on Titan</p>
+        <p>Site créé avec passion pour la communauté • Par ༺♛𝓚𝓲𝓻𝓪𝓻𝓲♠༻</p>
+        <p style="margin-top: 1rem; color: #FFD700;">⚔️ "Si tu ne te bats pas, tu ne peux pas gagner !" ⚔️</p>
+    </footer>
+
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Changement d'onglets
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Animation de la navbar au scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(0,0,0,0.98)';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(0,0,0,0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Animation d'apparition des éléments
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments à animer
+        document.querySelectorAll('.info-card, .grade-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Effet de particules pour l'arrière-plan
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.width = '2px';
+            particle.style.height = '2px';
+            particle.style.background = '#FFD700';
+            particle.style.pointerEvents = 'none';
+            particle.style.opacity = '0.5';
+            particle.style.borderRadius = '50%';
+            particle.style.zIndex = '1';
+            
+            document.body.appendChild(particle);
+            
+            particle.animate([
+                { transform: 'translateY(0px)', opacity: 0.5 },
+                { transform: 'translateY(-100px)', opacity: 0 }
+            ], {
+                duration: 3000,
+                easing: 'ease-out'
+            }).onfinish = () => particle.remove();
+        }
+
+        // Créer des particules périodiquement
+        setInterval(createParticle, 1000);
+
+        // Animation au chargement de la page
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            document.body.style.transition = 'opacity 0.5s ease';
+        });
+
+        // Effet de survol sur les boutons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 35px rgba(220, 20, 60, 0.4)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            });
+        });
+
+        // Menu mobile toggle (pour les petits écrans)
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Ajout du bouton menu mobile
+        if (window.innerWidth <= 768) {
+            const navContent = document.querySelector('.nav-content');
+            const mobileMenuBtn = document.createElement('button');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.style.background = 'none';
+            mobileMenuBtn.style.border = 'none';
+            mobileMenuBtn.style.color = '#FFD700';
+            mobileMenuBtn.style.fontSize = '1.5rem';
+            mobileMenuBtn.style.cursor = 'pointer';
+            mobileMenuBtn.onclick = toggleMobileMenu;
+            navContent.appendChild(mobileMenuBtn);
+        }
+    </script>
+</body>
+</html>
+            
